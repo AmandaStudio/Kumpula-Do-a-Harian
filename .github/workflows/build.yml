@@ -86,33 +86,79 @@ jobs:
             echo "is_new=true" >> $GITHUB_OUTPUT
           fi
 
-          cat << EOF >> android/gradle.properties
-          RELEASE_STORE_FILE=release-key.jks
-          RELEASE_STORE_PASSWORD=$STORE_PASS
-          RELEASE_KEY_ALIAS=$ALIAS_NAME
-          RELEASE_KEY_PASSWORD=$KEY_PASS
+          # Buat file key.properties khusus agar tidak bentrok dengan gradle.properties bawaan
+          cat << EOF > android/key.properties
+          storeFile=release-key.jks
+          storePassword=$STORE_PASS
+          keyAlias=$ALIAS_NAME
+          keyPassword=$KEY_PASS
           EOF
 
+          # Suntikkan konfigurasi signing dengan aman ke build.gradle atau build.gradle.kts
           python3 -c '
-          with open("android/app/build.gradle", "r") as f:
-              content = f.read()
+          import os
 
-          signing_config = """
+          if os.path.exists("android/app/build.gradle"):
+              target = "android/app/build.gradle"
+              with open(target, "r") as f:
+                  content = f.read()
+
+              header = """
+          def keystoreProperties = new Properties()
+          def keystorePropertiesFile = rootProject.file("key.properties")
+          if (keystorePropertiesFile.exists()) {
+              keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+          }
+          """
+              signing_block = """
               signingConfigs {
                   release {
-                      storeFile file(RELEASE_STORE_FILE)
-                      storePassword RELEASE_STORE_PASSWORD
-                      keyAlias RELEASE_KEY_ALIAS
-                      keyPassword RELEASE_KEY_PASSWORD
+                      storeFile file(keystoreProperties["storeFile"])
+                      storePassword keystoreProperties["storePassword"]
+                      keyAlias keystoreProperties["keyAlias"]
+                      keyPassword keystoreProperties["keyPassword"]
                   }
               }
+              buildTypes {"""
+
+              content = header + "\n" + content
+              content = content.replace("buildTypes {", signing_block, 1)
+              content = content.replace("release {", "release {\n            signingConfig signingConfigs.release", 1)
+
+              with open(target, "w") as f:
+                  f.write(content)
+
+          elif os.path.exists("android/app/build.gradle.kts"):
+              target = "android/app/build.gradle.kts"
+              with open(target, "r") as f:
+                  content = f.read()
+
+              header = """
+          import java.util.Properties
+          import java.io.FileInputStream
+          val keystoreProperties = Properties()
+          val keystorePropertiesFile = rootProject.file("key.properties")
+          if (keystorePropertiesFile.exists()) {
+              keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+          }
           """
+              signing_block = """
+              signingConfigs {
+                  create("release") {
+                      storeFile = file(keystoreProperties.getProperty("storeFile"))
+                      storePassword = keystoreProperties.getProperty("storePassword")
+                      keyAlias = keystoreProperties.getProperty("keyAlias")
+                      keyPassword = keystoreProperties.getProperty("keyPassword")
+                  }
+              }
+              buildTypes {"""
 
-          content = content.replace("buildTypes {", signing_config + "\n    buildTypes {")
-          content = content.replace("release {", "release {\n            signingConfig signingConfigs.release")
+              content = header + "\n" + content
+              content = content.replace("buildTypes {", signing_block, 1)
+              content = content.replace("getByName(\"release\") {", "getByName(\"release\") {\n            signingConfig = signingConfigs.getByName(\"release\")", 1)
 
-          with open("android/app/build.gradle", "w") as f:
-              f.write(content)
+              with open(target, "w") as f:
+                  f.write(content)
           '
 
       - name: Upload Keystore Baru ke Artifact (Jika Baru Dibuat)
