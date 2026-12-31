@@ -73,93 +73,14 @@ jobs:
             cp android/app/release-key.jks keystore-baru/release-key.jks
             base64 -w 0 keystore-baru/release-key.jks > keystore-baru/KEYSTORE_BASE64.txt
 
-            cat << EOF > keystore-baru/CATATAN_SECRETS.txt
-          Simpan data ini ke GitHub Secrets (Settings -> Secrets and variables -> Actions)
-          agar build berikutnya memakai keystore yang sama:
-
-          1. KEYSTORE_PASSWORD : $STORE_PASS
-          2. KEY_ALIAS         : $ALIAS_NAME
-          3. KEY_PASSWORD      : $KEY_PASS
-          4. KEYSTORE_BASE64   : (Salin seluruh isi file KEYSTORE_BASE64.txt)
-          EOF
+            printf "Simpan data ini ke GitHub Secrets (Settings -> Secrets and variables -> Actions)\nagar build berikutnya memakai keystore yang sama:\n\n1. KEYSTORE_PASSWORD : %s\n2. KEY_ALIAS         : %s\n3. KEY_PASSWORD      : %s\n4. KEYSTORE_BASE64   : (Salin seluruh isi file KEYSTORE_BASE64.txt)\n" "$STORE_PASS" "$ALIAS_NAME" "$KEY_PASS" > keystore-baru/CATATAN_SECRETS.txt
 
             echo "is_new=true" >> $GITHUB_OUTPUT
           fi
 
-          # Buat file key.properties khusus agar tidak bentrok dengan gradle.properties bawaan
-          cat << EOF > android/key.properties
-          storeFile=release-key.jks
-          storePassword=$STORE_PASS
-          keyAlias=$ALIAS_NAME
-          keyPassword=$KEY_PASS
-          EOF
-
-          # Suntikkan konfigurasi signing dengan aman ke build.gradle atau build.gradle.kts
-          python3 -c '
-          import os
-
-          if os.path.exists("android/app/build.gradle"):
-              target = "android/app/build.gradle"
-              with open(target, "r") as f:
-                  content = f.read()
-
-              header = """
-          def keystoreProperties = new Properties()
-          def keystorePropertiesFile = rootProject.file("key.properties")
-          if (keystorePropertiesFile.exists()) {
-              keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
-          }
-          """
-              signing_block = """
-              signingConfigs {
-                  release {
-                      storeFile file(keystoreProperties["storeFile"])
-                      storePassword keystoreProperties["storePassword"]
-                      keyAlias keystoreProperties["keyAlias"]
-                      keyPassword keystoreProperties["keyPassword"]
-                  }
-              }
-              buildTypes {"""
-
-              content = header + "\n" + content
-              content = content.replace("buildTypes {", signing_block, 1)
-              content = content.replace("release {", "release {\n            signingConfig signingConfigs.release", 1)
-
-              with open(target, "w") as f:
-                  f.write(content)
-
-          elif os.path.exists("android/app/build.gradle.kts"):
-              target = "android/app/build.gradle.kts"
-              with open(target, "r") as f:
-                  content = f.read()
-
-              header = """
-          import java.util.Properties
-          import java.io.FileInputStream
-          val keystoreProperties = Properties()
-          val keystorePropertiesFile = rootProject.file("key.properties")
-          if (keystorePropertiesFile.exists()) {
-              keystoreProperties.load(FileInputStream(keystorePropertiesFile))
-          }
-          """
-              signing_block = """
-              signingConfigs {
-                  create("release") {
-                      storeFile = file(keystoreProperties.getProperty("storeFile"))
-                      storePassword = keystoreProperties.getProperty("storePassword")
-                      keyAlias = keystoreProperties.getProperty("keyAlias")
-                      keyPassword = keystoreProperties.getProperty("keyPassword")
-                  }
-              }
-              buildTypes {"""
-
-              content = header + "\n" + content
-              content = content.replace("buildTypes {", signing_block, 1)
-              content = content.replace("getByName(\"release\") {", "getByName(\"release\") {\n            signingConfig = signingConfigs.getByName(\"release\")", 1)
-
-              with open(target, "w") as f:
-                  f.write(content)
-          '
+          echo "STORE_PASS=$STORE_PASS" >> $GITHUB_ENV
+          echo "ALIAS_NAME=$ALIAS_NAME" >> $GITHUB_ENV
+          echo "KEY_PASS=$KEY_PASS" >> $GITHUB_ENV
 
       - name: Upload Keystore Baru ke Artifact (Jika Baru Dibuat)
         if: steps.keystore_step.outputs.is_new == 'true'
@@ -171,9 +92,14 @@ jobs:
 
       - name: Build Signed Release APK
         run: |
+          KEYSTORE_PATH="$(pwd)/android/app/release-key.jks"
           cd android
           chmod +x gradlew
-          ./gradlew assembleRelease
+          ./gradlew assembleRelease \
+            -Pandroid.injected.signing.store.file="$KEYSTORE_PATH" \
+            -Pandroid.injected.signing.store.password="$STORE_PASS" \
+            -Pandroid.injected.signing.key.alias="$ALIAS_NAME" \
+            -Pandroid.injected.signing.key.password="$KEY_PASS"
 
       - name: Upload Release APK ke GitHub Releases
         uses: softprops/action-gh-release@v2
