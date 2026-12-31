@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Do'a Harian Lengkap & Audio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f4f7f5;
+      color: #1e2d24;
+      min-height: 100vh;
+    }
+
+    /* ================= HALAMAN 1: MENU UTAMA ================= */
+    #home-menu-view {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+
+        /* Header Judul Atas dengan Siluet Ornamen */
+    .home-header {
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      margin-bottom: 12px;
+      background: linear-gradient(145deg, #0d6e42, #07472a);
+      border: 2.5px solid #d4af37;
+      border-radius: 20px;
+      padding: 26px 16px;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(7, 71, 42, 0.2);
+    }
+
+    .header-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .home-header h1 {
+      font-size: 22px;
+      color: #ffd700;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .home-header p {
+      font-size: 13px;
+      color: #e2f0e8;
+    }
+
+    /* Siluet Ornamen di Latar Belakang Judul */
+    .siluet-ornamen {
+      position: absolute;
+      fill: #ffd700;
+      opacity: 0.14;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .siluet-masjid {
+      bottom: -6px;
+      left: 10px;
+      width: 78px;
+      height: 78px;
+    }
+
+    .siluet-quran {
+      bottom: -4px;
+      right: 12px;
+      width: 68px;
+      height: 68px;
+    }
+
+    .siluet-bulan {
+      top: 8px;
+      right: 26px;
+      width: 34px;
+      height: 34px;
+      opacity: 0.2;
+    }
+
+    /* ================= RUNNING TEXT CMYK BERKILAU ================= */
+    .running-text-box {
+      width: 100%;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1.5px solid #d4af37;
+      border-radius: 12px;
+      padding: 7px 0;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 8px rgba(7, 71, 42, 0.08);
+    }
+
+      .running-track {
+      display: inline-block;
+      white-space: nowrap;
+      padding-left: 100%;
+      animation: jalanTeks 22s linear infinite; /* Ubah angka 22s sesuai selera */
+      font-size: 13px;
+      font-weight: 600;
+      color: #1e2d24;
+    }
+
+
+    .running-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes jalanTeks {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Gradasi Warna CMYK Berkilau untuk AmandaStudio */
+    .cmyk-shimmer {
+      font-weight: 800;
+      font-size: 14px;
+      background: linear-gradient(
+        90deg,
+        #00aeef 0%,   /* Cyan */
+        #ec008c 25%,  /* Magenta */
+        #fff200 50%,  /* Yellow */
+        #231f20 75%,  /* Key/Black */
+        #00aeef 100%  /* Kembali ke Cyan agar kilau menyambung mulus */
+      );
+      background-size: 200% auto;
+      color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: kilauCMYK 2.5s linear infinite;
+      filter: drop-shadow(0 0 1px rgba(0, 174, 239, 0.35));
+    }
+
+    @keyframes kilauCMYK {
+      0%   { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .menu-card {
+      background: linear-gradient(145deg, #0d6e42, #07472a);
+      border: 2.5px solid #d4af37;
+      border-radius: 18px;
+      padding: 24px 14px;
+      text-align: center;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(7, 71, 42, 0.2);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .menu-card:hover, .menu-card:active {
+      transform: translateY(-4px);
+      border-color: #ffd700;
+      box-shadow: 0 10px 20px rgba(212, 175, 55, 0.35);
+    }
+
+    .icon-circle {
+      width: 76px;
+      height: 76px;
+      background-color: rgba(255, 255, 255, 0.12);
+      border: 1.5px solid rgba(212, 175, 55, 0.5);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .icon-circle svg {
+      width: 44px;
+      height: 44px;
+      fill: #ffd700;
+    }
+
+    .menu-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .menu-desc {
+      font-size: 12px;
+      color: #d8e8df;
+      line-height: 1.3;
+    }
+
+    /* ================= HALAMAN 2: DAFTAR DO'A ================= */
+    #doa-list-view {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 16px 16px 40px;
+      display: none;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .btn-back-menu {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #07472a;
+      color: #ffd700;
+      border: 1.5px solid #d4af37;
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .hafal-badge {
+      background: #ffffff;
+      border: 1.5px solid #d4af37;
+      color: #07472a;
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #c5d6cc;
+      border-radius: 12px;
+      font-size: 14px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: #0d6e42;
+    }
+
+    .category-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .pill-btn {
+      white-space: nowrap;
+      padding: 7px 14px;
+      border-radius: 20px;
+      border: 1.5px solid #0d6e42;
+      background: #ffffff;
+      color: #0d6e42;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: #0d6e42;
+      color: #ffd700;
+      border-color: #d4af37;
+    }
+
+    .doa-card {
+      background: #ffffff;
+      border: 1.5px solid #d4af37;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    }
+
+    .doa-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .doa-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #07472a;
+    }
+
+    .doa-cat-tag {
+      display: inline-block;
+      font-size: 11px;
+      background: #e8f3ed;
+      color: #0d6e42;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-top: 4px;
+    }
+
+    .doa-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      border: 1px solid #cbd5d0;
+      background: #f9fbfa;
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .action-btn.audio-btn {
+      background: #e8f5ee;
+      border-color: #0d6e42;
+      color: #07472a;
+      font-weight: 600;
+    }
+
+    .action-btn.audio-btn.playing {
+      background: #d4af37;
+      border-color: #b58900;
+      color: #07472a;
+      font-weight: 700;
+    }
+
+    .action-btn.active-fav {
+      background: #fff7d6;
+      border-color: #d4af37;
+      color: #b58900;
+      font-weight: bold;
+    }
+
+    .action-btn.active-hafal {
+      background: #0d6e42;
+      border-color: #07472a;
+      color: #ffffff;
+      font-weight: bold;
+    }
+
+    .doa-arab {
+      font-size: 24px;
+      line-height: 1.9;
+      text-align: right;
+      direction: rtl;
+      color: #111;
+      margin: 12px 0;
+      font-weight: 500;
+    }
+
+    .doa-latin {
+      font-size: 13.5px;
+      font-style: italic;
+      color: #0d6e42;
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .doa-arti {
+      font-size: 13.5px;
+      color: #3d4d44;
+      line-height: 1.5;
+      border-top: 1px dashed #dce6e0;
+      padding-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HALAMAN 1: MENU UTAMA ================= -->
+  <div id="home-menu-view">
+        <!-- Tab Judul Atas dengan Siluet Al-Qur'an, Kubah Masjid & Bulan Bintang -->
+    <div class="home-header">
+      <!-- Siluet Kubah Masjid (Kiri Bawah) -->
+      <svg class="siluet-ornamen siluet-masjid" viewBox="0 0 24 24">
+        <path d="M12 2c-.6 0-1 .4-1 1v1.1C8.2 4.6 6 7 6 10v2H4v9h16v-9h-2v-2c0-3-2.2-5.4-5-5.9V3c0-.6-.4-1-1-1zm0 4c2.2 0 4 1.8 4 4v2H8v-2c0-2.2 1.8-4 4-4zm-2 9h4v4h-4v-4z"/>
+      </svg>
+
+      <!-- Siluet Bulan Bintang (Kanan Atas) -->
+      <svg class="siluet-ornamen siluet-bulan" viewBox="0 0 24 24">
+        <path d="M12.3 2.1c-5.5.2-9.8 4.8-9.6 10.3.2 5.4 4.7 9.6 10.1 9.6 3.8 0 7.2-2.1 8.9-5.4.3-.5-.2-1.1-.8-.9-1.1.3-2.2.5-3.4.4-4.7-.3-8.3-4.3-8.1-9 .1-1.7.7-3.3 1.7-4.6.4-.5 0-1.3-.8-1.4zM19 4l.8 1.7 1.9.3-1.4 1.3.3 1.9-1.6-.9-1.7.9.3-1.9-1.3-1.3 1.9-.3L19 4z"/>
+      </svg>
+
+      <!-- Siluet Al-Qur'an (Kanan Bawah) -->
+      <svg class="siluet-ornamen siluet-quran" viewBox="0 0 24 24">
+        <path d="M12 2L9 5H5v4l-3 3 3 3v4h4l3 3 3-3h4v-4l3-3-3-3V5h-4l-3-3zm0 4.5c2.2 0 4 1.2 4 2.8v6.2c-1.1-.8-2.5-1.2-4-1.2s-2.9.4-4 1.2V9.3c0-1.6 1.8-2.8 4-2.8z"/>
+      </svg>
+
+      <div class="header-content">
+        <h1>Do'a Harian Lengkap</h1>
+        <p>Pilih kategori do'a & dzikir harian</p>
+      </div>
+    </div>
+
+    <!-- Running Text di Posisi Tanda Panah -->
+    <div class="running-text-box">
+      <div class="running-track">
+        Aplikasi do'a harian ini dikembangkan oleh <span class="cmyk-shimmer">AmandaStudio</span>
+      </div>
+    </div>
+
+
+    <div class="menu-grid">
+      <!-- 1. Ikon Al-Qur'an -->
+      <div class="menu-card" onclick="bukaHalamanDoa('Semua')">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2L9 5H5v4l-3 3 3 3v4h4l3 3 3-3h4v-4l3-3-3-3V5h-4l-3-3zm0 4.5c2.2 0 4 1.2 4 2.8v6.2c-1.1-.8-2.5-1.2-4-1.2s-2.9.4-4 1.2V9.3c0-1.6 1.8-2.8 4-2.8z"/>
+          </svg>
+        </div>
+        <div class="menu-title">Semua Do'a</div>
+        <div class="menu-desc">Kumpulan Do'a & Audio</div>
+      </div>
+
+      <!-- 2. Ikon Kubah Masjid -->
+      <div class="menu-card" onclick="bukaHalamanDoa('Ibadah & Masjid')">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2c-.6 0-1 .4-1 1v1.1C8.2 4.6 6 7 6 10v2H4v9h16v-9h-2v-2c0-3-2.2-5.4-5-5.9V3c0-.6-.4-1-1-1zm0 4c2.2 0 4 1.8 4 4v2H8v-2c0-2.2 1.8-4 4-4zm-2 9h4v4h-4v-4z"/>
+          </svg>
+        </div>
+        <div class="menu-title">Ibadah & Masjid</div>
+        <div class="menu-desc">Wudhu, Adzan & Masjid</div>
+      </div>
+
+      <!-- 3. Ikon Bulan Bintang -->
+      <div class="menu-card" onclick="bukaHalamanDoa('Sehari-hari')">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24">
+            <path d="M12.3 2.1c-5.5.2-9.8 4.8-9.6 10.3.2 5.4 4.7 9.6 10.1 9.6 3.8 0 7.2-2.1 8.9-5.4.3-.5-.2-1.1-.8-.9-1.1.3-2.2.5-3.4.4-4.7-.3-8.3-4.3-8.1-9 .1-1.7.7-3.3 1.7-4.6.4-.5 0-1.3-.8-1.4zM19 4l.8 1.7 1.9.3-1.4 1.3.3 1.9-1.6-.9-1.7.9.3-1.9-1.3-1.3 1.9-.3L19 4z"/>
+          </svg>
+        </div>
+        <div class="menu-title">Sehari-hari</div>
+        <div class="menu-desc">Tidur, Makan & Rumah</div>
+      </div>
+
+      <!-- 4. Ikon Ka'bah -->
+      <div class="menu-card" onclick="bukaHalamanDoa('Perjalanan & Alam')">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2L3 6.5v11L12 22l9-4.5v-11L12 2zm0 2.3l6.5 3.2L12 10.7 5.5 7.5 12 4.3zM5 9.2l6 3v7.5l-6-3V9.2zm14 7.5l-6 3v-7.5l6-3v7.5z"/>
+            <path d="M5 11.2l6 3v1.5l-6-3v-1.5zm14 0l-6 3v1.5l6-3v-1.5z" opacity="0.6"/>
+          </svg>
+        </div>
+        <div class="menu-title">Perjalanan & Alam</div>
+        <div class="menu-desc">Kendaraan & Hujan</div>
+      </div>
+
+      <!-- 5. Ikon Tasbih -->
+      <div class="menu-card" onclick="bukaHalamanDoa('Kebaikan & Ilmu')">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9zm0 16a7 7 0 1 1 7-7 7 7 0 0 1-7 7zm0-11a4 4 0 1 0 4 4 4 4 0 0 0-4-4z"/>
+          </svg>
+        </div>
+        <div class="menu-title">Kebaikan & Ilmu</div>
+        <div class="menu-desc">Orang Tua & Kebaikan</div>
+      </div>
+
+      <!-- 6. Ikon Favorit -->
+      <div class="menu-card" onclick="bukaHalamanDoa('Favorit')">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+          </svg>
+        </div>
+        <div class="menu-title">Do'a Favorit</div>
+        <div class="menu-desc">Tersimpan & Hafalan</div>
+      </div>
+    </div>
+  </div>
+  <!-- ================= HALAMAN 2: DAFTAR DO'A ================= -->
+  <div id="doa-list-view">
+    <div class="top-bar">
+      <button class="btn-back-menu" onclick="kembaliKeMenu()">← Menu Utama</button>
+      <div class="hafal-badge" id="hafal-counter">Hafal: 0/12</div>
+    </div>
+
+    <input type="text" class="search-box" id="search-input" placeholder="Cari judul atau arti do'a..." oninput="renderDoa()">
+
+    <div class="category-pills" id="category-pills">
+      <button class="pill-btn active" onclick="pilihKategori('Semua')">Semua</button>
+      <button class="pill-btn" onclick="pilihKategori('Sehari-hari')">Sehari-hari</button>
+      <button class="pill-btn" onclick="pilihKategori('Ibadah & Masjid')">Ibadah & Masjid</button>
+      <button class="pill-btn" onclick="pilihKategori('Perjalanan & Alam')">Perjalanan & Alam</button>
+      <button class="pill-btn" onclick="pilihKategori('Kebaikan & Ilmu')">Kebaikan & Ilmu</button>
+      <button class="pill-btn" onclick="pilihKategori('Favorit')">★ Favorit</button>
+    </div>
+
+    <div id="doa-container"></div>
+  </div>
+
+  <script>
+    const daftarDoa = [
+      // --- KATEGORI: SEHARI-HARI (7 Do'a) ---
+      {
+        id: 1,
+        kategori: "Sehari-hari",
+        judul: "Do'a Sebelum Makan",
+        arab: "اَللّٰهُمَّ بَارِكْ لَنَا فِيْمَا رَزَقْتَنَا وَقِنَا عَذَابَ النَّارِ",
+        latin: "Allaahumma baarik lanaa fiimaa razaqtanaa waqinaa 'adzaaban-naar",
+        arti: "Ya Allah, berkahilah kami dalam rezeki yang telah Engkau berikan kepada kami dan peliharalah kami dari siksa api neraka."
+      },
+      {
+        id: 2,
+        kategori: "Sehari-hari",
+        judul: "Do'a Sesudah Makan",
+        arab: "اَلْحَمْدُ ِللهِ الَّذِىْ اَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِيْنَ",
+        latin: "Alhamdulillaahil-ladzii ath'amanaa wasaqaanaa waja'alanaa muslimiin",
+        arti: "Segala puji bagi Allah yang telah memberi kami makan dan minum serta menjadikan kami termasuk golongan orang-orang muslim."
+      },
+      {
+        id: 3,
+        kategori: "Sehari-hari",
+        judul: "Do'a Sebelum Tidur",
+        arab: "بِسْمِكَ اللّٰهُمَّ اَحْيَا وَاَمُوْتُ",
+        latin: "Bismikallaahumma ahyaa wa amuut",
+        arti: "Dengan menyebut nama-Mu ya Allah, aku hidup dan aku mati."
+      },
+      {
+        id: 4,
+        kategori: "Sehari-hari",
+        judul: "Do'a Bangun Tidur",
+        arab: "اَلْحَمْدُ ِللهِ الَّذِىْ اَحْيَانَا بَعْدَمَا اَمَاتَنَا وَاِلَيْهِ النُّشُوْرُ",
+        latin: "Alhamdulillaahil-ladzii ahyaanaa ba'da maa amaatanaa wa ilaihin-nusyuur",
+        arti: "Segala puji bagi Allah yang telah menghidupkan kami sesudah kami mati dan hanya kepada-Nya kami dikembalikan."
+      },
+      {
+        id: 5,
+        kategori: "Sehari-hari",
+        judul: "Do'a Masuk Kamar Mandi / WC",
+        arab: "اَللّٰهُمَّ اِنِّى اَعُوْذُبِكَ مِنَ الْخُبُثِ وَالْخَبَآئِثِ",
+        latin: "Allaahumma innii a'uudzubika minal khubutsi wal khabaa-its",
+        arti: "Ya Allah, sesungguhnya aku berlindung kepada-Mu dari godaan setan laki-laki dan setan perempuan."
+      },
+      {
+        id: 6,
+        kategori: "Sehari-hari",
+        judul: "Do'a Keluar Kamar Mandi / WC",
+        arab: "غُفْرَانَكَ الْحَمْدُ ِللهِ الَّذِىْ اَذْهَبَ عَنِّى اْلاَذَى وَعَافَانِىْ",
+        latin: "Ghufraanakal-hamdulillaahil-ladzii adzhaba 'annil adzaa wa 'aafaanii",
+        arti: "Dengan mengharap ampunan-Mu, segala puji bagi Allah yang telah menghilangkan penyakit dari tubuhku dan menyehatkan aku."
+      },
+      {
+        id: 7,
+        kategori: "Sehari-hari",
+        judul: "Do'a Ketika Bercermin",
+        arab: "اَللّٰهُمَّ كَمَا حَسَّنْتَ خَلْقِيْ فَحَسِّنْ خُلُقِيْ",
+        latin: "Allaahumma kamaa hassanta khalqii fahassin khuluqii",
+        arti: "Ya Allah, sebagaimana Engkau telah memperindah rupaku, maka perindahlah pula akhlakku."
+      },
+
+      // --- KATEGORI: IBADAH & MASJID (6 Do'a) ---
+      {
+        id: 8,
+        kategori: "Ibadah & Masjid",
+        judul: "Do'a Sebelum Wudhu",
+        arab: "نَوَيْتُ الْوُضُوْءَ لِرَفْعِ الْحَدَثِ اْلاَصْغَرِ فَرْضًا ِللهِ تَعَالَى",
+        latin: "Nawaitul wudhuu-a liraf'il hadatsil ashghari fardhan lillaahi ta'aalaa",
+        arti: "Saya niat berwudhu untuk menghilangkan hadats kecil fardhu karena Allah Ta'ala."
+      },
+      {
+        id: 9,
+        kategori: "Ibadah & Masjid",
+        judul: "Do'a Sesudah Wudhu",
+        arab: "اَشْهَدُ اَنْ لاَّاِلٰهَ اِلاَّاللهُ وَحْدَهُ لاَشَرِيْكَ لَهُ وَاَشْهَدُ اَنَّ مُحَمَّدًاعَبْدُهُ وَرَسُوْلُهُ",
+        latin: "Asyhadu allaa ilaaha illallaahu wahdahuu laa syariika lahu wa asyhadu anna muhammadan 'abduhuu wa rasuuluh",
+        arti: "Aku bersaksi bahwa tiada Tuhan selain Allah Yang Maha Esa, dan aku bersaksi bahwa Nabi Muhammad adalah hamba dan utusan-Nya."
+      },
+      {
+        id: 10,
+        kategori: "Ibadah & Masjid",
+        judul: "Do'a Masuk Masjid",
+        arab: "اَللّٰهُمَّ افْتَحْ لِيْ اَبْوَابَ رَحْمَتِكَ",
+        latin: "Allaahummaf-tah lii abwaaba rahmatik",
+        arti: "Ya Allah, bukakanlah untukku pintu-pintu rahmat-Mu."
+      },
+      {
+        id: 11,
+        kategori: "Ibadah & Masjid",
+        judul: "Do'a Keluar Masjid",
+        arab: "اَللّٰهُمَّ اِنِّى اَسْأَلُكَ مِنْ فَضْلِكَ",
+        latin: "Allaahumma innii as-aluka min fadhlik",
+        arti: "Ya Allah, sesungguhnya aku memohon keutamaan dari-Mu."
+      },
+      {
+        id: 12,
+        kategori: "Ibadah & Masjid",
+        judul: "Do'a Sesudah Adzan",
+        arab: "اَللّٰهُمَّ رَبَّ هٰذِهِ الدَّعْوَةِ التَّآمَّةِ وَالصَّلاَةِ الْقَآئِمَةِ آتِ مُحَمَّدًا الْوَسِيْلَةَ وَالْفَضِيْلَةَ",
+        latin: "Allaahumma rabba haadzihid-da'watit-taammah wash-shalaatil qaa-imah, aati muhammadanil wasiilata wal fadhiilah",
+        arti: "Ya Allah, Tuhan pemilik panggilan yang sempurna ini dan sholat yang didirikan, berilah Nabi Muhammad wasilah dan keutamaan."
+      },
+      {
+        id: 13,
+        kategori: "Ibadah & Masjid",
+        judul: "Do'a Sebelum Membaca Al-Qur'an",
+        arab: "اَللّٰهُمَّ افْتَحْ عَلَيْنَا حِكْمَتَكَ وَانْشُرْ عَلَيْنَا مِنْ خَزَائِنِ رَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِيْنَ",
+        latin: "Allaahummaftah 'alainaa hikmataka wansyur 'alainaa min khazaa-ini rahmatika yaa arhamar-raahimiin",
+        arti: "Ya Allah, bukakanlah hikmah-Mu kepada kami dan bentangkanlah rahmat-Mu kepada kami wahai Dzat Yang Maha Pengasih."
+      },
+
+      // --- KATEGORI: PERJALANAN & ALAM (6 Do'a) ---
+      {
+        id: 14,
+        kategori: "Perjalanan & Alam",
+        judul: "Do'a Keluar Rumah",
+        arab: "بِسْمِ اللهِ تَوَكَّلْتُ عَلَى اللهِ، لاَ حَوْلَ وَلاَ قُوَّةَ اِلاَّ بِاللهِ",
+        latin: "Bismillaahi tawakkaltu 'alallaahi, laa haula walaa quwwata illaa billaah",
+        arti: "Dengan nama Allah, aku bertawakal kepada Allah. Tiada daya dan kekuatan kecuali dengan pertolongan Allah."
+      },
+      {
+        id: 15,
+        kategori: "Perjalanan & Alam",
+        judul: "Do'a Masuk Rumah",
+        arab: "اَللّٰهُمَّ اِنِّى اَسْأَلُكَ خَيْرَ الْمَوْلِجِ وَخَيْرَ الْمَخْرَجِ بِسْمِ اللهِ وَلَجْنَا وَبِسْمِ اللهِ خَرَجْنَا",
+        latin: "Allaahumma innii as-aluka khairal mauliji wa khairal makhraji bismillaahi walajnaa wa bismillaahi kharajnaa",
+        arti: "Ya Allah, sesungguhnya aku memohon kebaikan tempat masuk dan tempat keluar. Dengan nama Allah kami masuk dan keluar."
+      },
+      {
+        id: 16,
+        kategori: "Perjalanan & Alam",
+        judul: "Do'a Naik Kendaraan",
+        arab: "سُبْحَانَ الَّذِىْ سَخَّرَلَنَا هٰذَا وَمَاكُنَّالَهُ مُقْرِنِيْنَ وَاِنَّآ اِلَى رَبِّنَا لَمُنْقَلِبُوْنَ",
+        latin: "Subhaanal-ladzii sakh-khara lanaa haadzaa wamaa kunnaa lahuu muqriniin, wa innaa ilaa rabbinaa lamunqalibuun",
+        arti: "Maha Suci Allah yang telah menundukkan kendaraan ini bagi kami, padahal sebelumnya kami tidak mampu menguasainya."
+      },
+      {
+        id: 17,
+        kategori: "Perjalanan & Alam",
+        judul: "Do'a Ketika Turun Hujan",
+        arab: "اَللّٰهُمَّ صَيِّبًا نَافِعًا",
+        latin: "Allaahumma shayyiban naafi'aa",
+        arti: "Ya Allah, turunkanlah hujan yang bermanfaat."
+      },
+      {
+        id: 18,
+        kategori: "Perjalanan & Alam",
+        judul: "Do'a Ketika Mendengar Petir",
+        arab: "سُبْحَانَ الَّذِيْ يُسَبِّحُ الرَّعْدُ بِحَمْدِهِ وَالْمَلَائِكَةُ مِنْ خِيْفَتِهِ",
+        latin: "Subhaanal-ladzii yusabbihur-ra'du bihamdihii wal malaa-ikatu min khiifatih",
+        arti: "Maha Suci Allah yang petir bertasbih dengan memuji-Nya dan para malaikat pun bertasbih karena takut kepada-Nya."
+      },
+      {
+        id: 19,
+        kategori: "Perjalanan & Alam",
+        judul: "Do'a Ketika Angin Kencang",
+        arab: "اَللّٰهُمَّ إِنِّيْ أَسْأَلُكَ خَيْرَهَا وَأَعُوْذُ بِكَ مِنْ شَرِّهَا",
+        latin: "Allaahumma innii as-aluka khairahaa wa a'uudzu bika min syarrihaa",
+        arti: "Ya Allah, sesungguhnya aku memohon kebaikan angin ini dan aku berlindung kepada-Mu dari keburukannya."
+      },
+
+      // --- KATEGORI: KEBAIKAN & ILMU (6 Do'a) ---
+      {
+        id: 20,
+        kategori: "Kebaikan & Ilmu",
+        judul: "Do'a Untuk Kedua Orang Tua",
+        arab: "رَبِّ اغْفِرْ لِيْ وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِيْ صَغِيْرًا",
+        latin: "Rabbighfir lii waliwaalidayya warhamhumaa kamaa rabbayaanii shaghiiraa",
+        arti: "Ya Tuhanku, ampunilah dosaku dan dosa kedua orang tuaku, sayangilah mereka sebagaimana mereka menyayangiku di waktu kecil."
+      },
+      {
+        id: 21,
+        kategori: "Kebaikan & Ilmu",
+        judul: "Do'a Sebelum Belajar / Tambah Ilmu",
+        arab: "رَبِّ زِدْنِيْ عِلْمًا وَارْزُقْنِيْ فَهْمًا",
+        latin: "Rabbi zidnii 'ilman warzuqnii fahmaa",
+        arti: "Ya Tuhanku, tambahkanlah kepadaku ilmu pengetahuan dan berilah aku pemahaman yang baik."
+      },
+      {
+        id: 22,
+        kategori: "Kebaikan & Ilmu",
+        judul: "Do'a Kebaikan Dunia & Akhirat",
+        arab: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+        latin: "Rabbanaa aatinaa fid-dunyaa hasanatan wa fil-aakhirati hasanatan wa qinaa 'adzaaban-naar",
+        arti: "Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan lindungilah kami dari siksa api neraka."
+      },
+      {
+        id: 23,
+        kategori: "Kebaikan & Ilmu",
+        judul: "Do'a Dimudahkan Segala Urusan",
+        arab: "رَبِّ اشْرَحْ لِيْ صَدْرِيْ وَيَسِّرْ لِيْ أَمْرِيْ وَاحْلُلْ عُقْدَةً مِنْ لِسَانِيْ يَفْقَهُوْا قَوْلِيْ",
+        latin: "Rabbisyrah lii shadrii wa yassir lii amrii wahlul 'uqdatan min lisaanii yafqahuu qaulii",
+        arti: "Ya Tuhanku, lapangkanlah dadaku, mudahkanlah urusanku, dan lepaskanlah kekakuan dari lidahku agar mereka mengerti perkataanku."
+      },
+      {
+        id: 24,
+        kategori: "Kebaikan & Ilmu",
+        judul: "Do'a Memohon Kesembuhan",
+        arab: "اَللّٰهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَأْسَ اشْفِ أَنْتَ الشَّافِيْ لَا شِفَاءَ إِلَّا شِفَاؤُكَ",
+        latin: "Allaahumma rabban-naasi adzhibil ba'sa isyfi antasy-syaafii laa syifaa-a illaa syifaa-uk",
+        arti: "Ya Allah Tuhan manusia, hilangkanlah penyakit ini, sembuhkanlah karena Engkaulah Maha Penyembuh, tiada kesembuhan selain kesembuhan dari-Mu."
+      },
+      {
+        id: 25,
+        kategori: "Kebaikan & Ilmu",
+        judul: "Do'a Penutup Majelis",
+        arab: "سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا أَنْتَ أَسْتَغْفِرُكَ وَأَتُوْبُ إِلَيْكَ",
+        latin: "Subhaanakallaahumma wa bihamdika asyhadu allaa ilaaha illaa anta astaghfiruka wa atuubu ilaik",
+        arti: "Maha Suci Engkau ya Allah dan dengan memuji-Mu, aku bersaksi bahwa tiada Tuhan selain Engkau, aku memohon ampun dan bertaubat kepada-Mu."
+      }
+    ];
+
+      
+    let kategoriAktif = "Semua";
+    let favoritIds = JSON.parse(localStorage.getItem("doa_favorit")) || [];
+    let hafalIds = JSON.parse(localStorage.getItem("doa_hafal")) || [];
+    let sedangDiputarId = null;
+
+    function bukaHalamanDoa(kategori) {
+      hentikanAudio();
+      document.getElementById("home-menu-view").style.display = "none";
+      document.getElementById("doa-list-view").style.display = "block";
+      pilihKategori(kategori);
+      window.scrollTo(0, 0);
+    }
+
+    function kembaliKeMenu() {
+      hentikanAudio();
+      document.getElementById("doa-list-view").style.display = "none";
+      document.getElementById("home-menu-view").style.display = "block";
+      window.scrollTo(0, 0);
+    }
+
+    function pilihKategori(kategori) {
+      kategoriAktif = kategori;
+      const pills = document.querySelectorAll(".pill-btn");
+      pills.forEach(btn => {
+        btn.classList.remove("active");
+        if (btn.textContent.includes(kategori)) {
+          btn.classList.add("active");
+        }
+      });
+      renderDoa();
+    }
+
+    function hentikanAudio() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      sedangDiputarId = null;
+    }
+
+    function putarAudioDoa(id) {
+      if (!('speechSynthesis' in window)) {
+        alert("Maaf, browser perangkat Anda tidak mendukung pemutar suara otomatis.");
+        return;
+      }
+
+      // Jika tombol yang sama diklik saat sedang berbunyi, hentikan suara
+      if (sedangDiputarId === id) {
+        hentikanAudio();
+        renderDoa();
+        return;
+      }
+
+      hentikanAudio();
+
+      const doa = daftarDoa.find(item => item.id === id);
+      if (!doa) return;
+
+      const ucapan = new SpeechSynthesisUtterance(doa.arab);
+      ucapan.lang = "ar-SA";
+      ucapan.rate = 0.85; // Kecepatan sedikit diperlambat agar jelas didengar
+
+      ucapan.onend = function() {
+        sedangDiputarId = null;
+        renderDoa();
+      };
+
+      ucapan.onerror = function() {
+        sedangDiputarId = null;
+        renderDoa();
+      };
+
+      sedangDiputarId = id;
+      renderDoa();
+      window.speechSynthesis.speak(ucapan);
+    }
+
+    function toggleFavorit(id) {
+      if (favoritIds.includes(id)) {
+        favoritIds = favoritIds.filter(item => item !== id);
+      } else {
+        favoritIds.push(id);
+      }
+      localStorage.setItem("doa_favorit", JSON.stringify(favoritIds));
+      renderDoa();
+    }
+
+    function toggleHafal(id) {
+      if (hafalIds.includes(id)) {
+        hafalIds = hafalIds.filter(item => item !== id);
+      } else {
+        hafalIds.push(id);
+      }
+      localStorage.setItem("doa_hafal", JSON.stringify(hafalIds));
+      renderDoa();
+    }
+
+    function renderDoa() {
+      const container = document.getElementById("doa-container");
+      const keyword = document.getElementById("search-input").value.toLowerCase();
+      document.getElementById("hafal-counter").textContent = `Hafal: ${hafalIds.length}/${daftarDoa.length}`;
+
+      const hasilFilter = daftarDoa.filter(doa => {
+        const cocokKategori =
+          kategoriAktif === "Semua" ||
+          (kategoriAktif === "Favorit" && favoritIds.includes(doa.id)) ||
+          doa.kategori === kategoriAktif;
+
+        const cocokCari =
+          doa.judul.toLowerCase().includes(keyword) ||
+          doa.arti.toLowerCase().includes(keyword) ||
+          doa.latin.toLowerCase().includes(keyword);
+
+        return cocokKategori && cocokCari;
+      });
+
+      if (hasilFilter.length === 0) {
+        container.innerHTML = `<p style="text-align:center; color:#666; padding:30px 0;">Tidak ada do'a yang ditemukan.</p>`;
+        return;
+      }
+
+      container.innerHTML = hasilFilter.map(doa => {
+        const isFav = favoritIds.includes(doa.id);
+        const isHafal = hafalIds.includes(doa.id);
+        const isPlaying = sedangDiputarId === doa.id;
+
+        return `
+          <div class="doa-card">
+            <div class="doa-card-header">
+              <div>
+                <div class="doa-title">${doa.judul}</div>
+                <span class="doa-cat-tag">${doa.kategori}</span>
+              </div>
+              <div class="doa-actions">
+                <button class="action-btn audio-btn ${isPlaying ? 'playing' : ''}" onclick="putarAudioDoa(${doa.id})">
+                  ${isPlaying ? '⏹ Stop' : '🔊 Audio'}
+                </button>
+                <button class="action-btn ${isFav ? 'active-fav' : ''}" onclick="toggleFavorit(${doa.id})">
+                  ${isFav ? '★ Favorit' : '☆ Favorit'}
+                </button>
+                <button class="action-btn ${isHafal ? 'active-hafal' : ''}" onclick="toggleHafal(${doa.id})">
+                  ${isHafal ? '✓ Hafal' : 'Hafalkan'}
+                </button>
+              </div>
+            </div>
+            <div class="doa-arab">${doa.arab}</div>
+            <div class="doa-latin">${doa.latin}</div>
+            <div class="doa-arti"><strong>Artinya:</strong> "${doa.arti}"</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    renderDoa();
+  </script>
+</body>
+</html>
