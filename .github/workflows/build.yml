@@ -1,4 +1,4 @@
-name: Build Signed Release APK (Auto Keystore)
+name: Build Signed Release APK (Do'a Harian Lengkap)
 
 on:
   push:
@@ -27,6 +27,25 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Siapkan Folder Web (www) Otomatis
+        run: |
+          if [ ! -f "www/index.html" ]; then
+            echo "Menyalin index.html dan aset web ke folder www/..."
+            mkdir -p www
+            find . -maxdepth 1 -mindepth 1 \
+              ! -name 'www' \
+              ! -name 'assets' \
+              ! -name '.git' \
+              ! -name '.github' \
+              ! -name 'node_modules' \
+              ! -name 'package.json' \
+              ! -name 'package-lock.json' \
+              ! -name 'capacitor.config.json' \
+              -exec cp -r {} www/ \;
+          else
+            echo "Folder www/index.html sudah tersedia."
+          fi
+
       - name: Install Capacitor & Generate Ikon + Splash Screen
         run: |
           npm install
@@ -34,7 +53,7 @@ jobs:
           if [ -f "assets/icon.png" ] && [ -f "assets/splash.png" ]; then
             npx capacitor-assets generate --android
           else
-            echo "Folder assets belum lengkap, menggunakan ikon bawaan."
+            echo "Folder assets/icon.png atau splash.png belum ada, menggunakan bawaan."
           fi
           npx cap sync android
 
@@ -86,7 +105,7 @@ jobs:
         if: steps.keystore_step.outputs.is_new == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: keystore-baru-amandastudio
+          name: keystore-baru-doaharian
           path: keystore-baru/
           retention-days: 7
 
@@ -105,7 +124,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
-          name: Rilis Signed APK v1.0.${{ github.run_number }}
+          name: Do'a Harian Lengkap v1.0.${{ github.run_number }}
           files: android/app/build/outputs/apk/release/app-release.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
