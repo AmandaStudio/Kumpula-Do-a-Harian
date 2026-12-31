@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build Signed Release APK (Auto Keystore)
 
 on:
   push:
@@ -31,20 +31,109 @@ jobs:
         run: |
           npm install
           npx cap add android
-          npx capacitor-assets generate --android
+          if [ -f "assets/icon.png" ] && [ -f "assets/splash.png" ]; then
+            npx capacitor-assets generate --android
+          else
+            echo "Folder assets belum lengkap, menggunakan ikon bawaan."
+          fi
           npx cap sync android
 
-      - name: Build Debug APK
+      - name: Siapkan Keystore (Pakai Secrets atau Buat Baru Otomatis)
+        id: keystore_step
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "Menggunakan Keystore dari GitHub Secrets..."
+            echo "$KEYSTORE_BASE64" | base64 --decode > android/app/release-key.jks
+            STORE_PASS="$KEYSTORE_PASSWORD"
+            ALIAS_NAME="$KEY_ALIAS"
+            KEY_PASS="$KEY_PASSWORD"
+            echo "is_new=false" >> $GITHUB_OUTPUT
+          else
+            echo "Secrets kosong. Membuat Keystore baru otomatis..."
+            STORE_PASS="AmandaStudio2026"
+            ALIAS_NAME="kunci-amanda"
+            KEY_PASS="AmandaStudio2026"
+
+            mkdir -p keystore-baru
+            keytool -genkeypair -v \
+              -keystore android/app/release-key.jks \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -alias "$ALIAS_NAME" \
+              -storepass "$STORE_PASS" \
+              -keypass "$KEY_PASS" \
+              -dname "CN=AmandaStudio, OU=MobileDev, O=AmandaStudio, L=Bekasi, ST=JawaBarat, C=ID"
+
+            cp android/app/release-key.jks keystore-baru/release-key.jks
+            base64 -w 0 keystore-baru/release-key.jks > keystore-baru/KEYSTORE_BASE64.txt
+
+            cat << EOF > keystore-baru/CATATAN_SECRETS.txt
+          Simpan data ini ke GitHub Secrets (Settings -> Secrets and variables -> Actions)
+          agar build berikutnya memakai keystore yang sama:
+
+          1. KEYSTORE_PASSWORD : $STORE_PASS
+          2. KEY_ALIAS         : $ALIAS_NAME
+          3. KEY_PASSWORD      : $KEY_PASS
+          4. KEYSTORE_BASE64   : (Salin seluruh isi file KEYSTORE_BASE64.txt)
+          EOF
+
+            echo "is_new=true" >> $GITHUB_OUTPUT
+          fi
+
+          cat << EOF >> android/gradle.properties
+          RELEASE_STORE_FILE=release-key.jks
+          RELEASE_STORE_PASSWORD=$STORE_PASS
+          RELEASE_KEY_ALIAS=$ALIAS_NAME
+          RELEASE_KEY_PASSWORD=$KEY_PASS
+          EOF
+
+          python3 -c '
+          with open("android/app/build.gradle", "r") as f:
+              content = f.read()
+
+          signing_config = """
+              signingConfigs {
+                  release {
+                      storeFile file(RELEASE_STORE_FILE)
+                      storePassword RELEASE_STORE_PASSWORD
+                      keyAlias RELEASE_KEY_ALIAS
+                      keyPassword RELEASE_KEY_PASSWORD
+                  }
+              }
+          """
+
+          content = content.replace("buildTypes {", signing_config + "\n    buildTypes {")
+          content = content.replace("release {", "release {\n            signingConfig signingConfigs.release")
+
+          with open("android/app/build.gradle", "w") as f:
+              f.write(content)
+          '
+
+      - name: Upload Keystore Baru ke Artifact (Jika Baru Dibuat)
+        if: steps.keystore_step.outputs.is_new == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: keystore-baru-amandastudio
+          path: keystore-baru/
+          retention-days: 7
+
+      - name: Build Signed Release APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleRelease
 
-      - name: Upload APK ke GitHub Releases
+      - name: Upload Release APK ke GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
-          name: Rilis APK v1.0.${{ github.run_number }}
-          files: android/app/build/outputs/apk/debug/app-debug.apk
+          name: Rilis Signed APK v1.0.${{ github.run_number }}
+          files: android/app/build/outputs/apk/release/app-release.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
