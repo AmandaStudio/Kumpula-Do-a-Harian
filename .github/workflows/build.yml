@@ -27,10 +27,11 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install Capacitor & Buat Proyek Android
+      - name: Install Capacitor & Generate Ikon + Splash Screen
         run: |
           npm install
           npx cap add android
+          npx capacitor-assets generate --android
           npx cap sync android
 
       - name: Build Debug APK
